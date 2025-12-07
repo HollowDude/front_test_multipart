@@ -1,0 +1,55 @@
+<div class="picta-container">
+  <div class="card">
+    <div class="header">
+      <h1>Picta Uploader-Fragmentado</h1>
+      <p>Subida fragmentada</p>
+    </div>
+
+    <div class="content">
+      <div *ngIf="(uploadService.status$ | async) === 'idle'" class="drop-zone">
+        <input type="file" (change)="onFileSelected($event)" id="fileInput">
+        <label for="fileInput" class="btn-select">Seleccionar Video</label>
+      </div>
+
+      <div *ngIf="(uploadService.status$ | async) !== 'idle'" class="progress-area">
+        
+        <div class="status-badge" [ngClass]="uploadService.status$ | async">
+          {{ (uploadService.status$ | async) | uppercase }}
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar" [style.width.%]="uploadService.progress$ | async"></div>
+        </div>
+        <p class="percent-text">{{ uploadService.progress$ | async }}%</p>
+
+        <div class="controls">
+          <button 
+            *ngIf="(uploadService.status$ | async) === 'pending' || (uploadService.status$ | async) === 'paused' || (uploadService.status$ | async) === 'error'"
+            (click)="start()" 
+            class="btn btn-primary">
+            {{ (uploadService.status$ | async) === 'error' ? 'Reintentar' : 'Subir / Reanudar' }}
+          </button>
+
+          <button 
+            *ngIf="(uploadService.status$ | async) === 'uploading'"
+            (click)="pause()" 
+            class="btn btn-warning">
+            Pausar
+          </button>
+
+          <button 
+            *ngIf="(uploadService.status$ | async) !== 'completed'"
+            (click)="cancel()" 
+            class="btn btn-danger">
+            Cancelar
+          </button>
+
+           <div *ngIf="(uploadService.status$ | async) === 'completed'" class="success-msg">
+            ¡Archivo subido exitosamente!
+           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'] // CORRECCIÓN: styleUrls (plural)
 })
-export class App {
-  protected title = 'multipart_test';
+export class AppComponent {
+  title = 'picta-frontend';
 }

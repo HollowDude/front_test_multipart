@@ -1,7 +1,12 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
-import { config } from './app/app.config.server';
+import 'zone.js';        // <- Asegúrate de esto al principio
+import { bootstrapApplication, BootstrapContext } from '@angular/platform-browser';
+import { provideServerRendering } from '@angular/ssr';
+import { AppComponent } from './app/app';
 
-const bootstrap = () => bootstrapApplication(App, config);
-
-export default bootstrap;
+export default function bootstrap(context: BootstrapContext) {
+  return bootstrapApplication(AppComponent, {
+    providers: [
+      provideServerRendering()
+    ]
+  }, context);
+}

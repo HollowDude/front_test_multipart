@@ -1,0 +1,122 @@
+:host {
+  --picta-red: #d32f2f;
+  --picta-blue: #1976d2;
+  --picta-white: #ffffff;
+  --picta-bg: #f5f5f5;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.picta-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--picta-bg);
+}
+
+.card {
+  background: var(--picta-white);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--picta-red), var(--picta-blue));
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+
+.header h1 { margin: 0; font-size: 1.5rem; }
+.header p { margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem; }
+
+.content { padding: 30px; }
+
+/* Input Styles */
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+}
+
+input[type="file"] { display: none; }
+
+.btn-select {
+  background: var(--picta-blue);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-select:hover { background: #1565c0; }
+
+/* Progress Styles */
+.progress-bar-container {
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 5px;
+  margin: 20px 0 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--picta-red); /* Picta Red for progress */
+  transition: width 0.3s ease;
+}
+
+.percent-text {
+  text-align: right;
+  font-weight: bold;
+  color: #555;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10px;
+}
+.status-badge.pending { background: #9e9e9e; }
+.status-badge.uploading { background: var(--picta-blue); }
+.status-badge.paused { background: #fbc02d; color: black; }
+.status-badge.error { background: var(--picta-red); }
+.status-badge.completed { background: #4caf50; }
+
+/* Buttons */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+}
+
+.btn-primary { background: var(--picta-blue); }
+.btn-warning { background: #fbc02d; color: #333; }
+.btn-danger { background: #e0e0e0; color: #333; }
+.btn-danger:hover { background: var(--picta-red); color: white; }
+
+.success-msg {
+  color: #4caf50;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+}
